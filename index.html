@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editor Umaima</title>
+<meta name="description" content="Faceless Reels, edited by Umaima, for coaches, creators and real estate.">
+<meta property="og:title" content="Editor Umaima">
+<meta property="og:description" content="I never show my face. You don’t have to show yours.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shajedulkarim.github.io/editor-umaima/">
+<meta property="og:image" content="https://shajedulkarim.github.io/editor-umaima/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1E1E24">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234B1D3F'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='%23E0A458'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
+<style>
+:root{--plum:#4B1D3F;--gold:#E0A458;--blush:#F4E3DC;--char:#1E1E24;--gut:clamp(20px,5vw,80px);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--char);color:var(--blush);font:400 17px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,fieldset{margin:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+section{padding:clamp(88px,12vw,184px) var(--gut)}
+.lead{display:block;font:italic 400 clamp(30px,3.6vw,54px)/1.1 "Instrument Serif",Georgia,serif}
+.key{display:block;font:400 clamp(44px,5.4vw,84px)/1.12 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+h1,h2,p,dd{text-wrap:pretty}.lead{text-wrap:balance}
+h2{margin-bottom:clamp(36px,5vw,72px)}
+.link{display:inline-block;padding:10px 0 6px;border:0;border-bottom:1px solid var(--gold);background:none;color:inherit;font:500 17px/1.4 "DM Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:color .25s}
+.link:hover{color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:12px 36px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+header{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:26px var(--gut)}
+header a{text-decoration:none;white-space:nowrap}
+header>a{font:italic 400 28px/1 "Instrument Serif",Georgia,serif}
+nav{display:flex;gap:32px}
+nav a{padding:10px 0}
+nav a:hover{color:var(--gold)}
+
+.hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:100svh;padding-top:140px;padding-bottom:clamp(36px,5vw,72px);overflow:hidden;background:linear-gradient(120deg,var(--char),var(--plum))}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1e1e2499,#1e1e2400 130px),linear-gradient(0deg,#1e1e24e6,#1e1e2400 65%),linear-gradient(90deg,#1e1e2499,#1e1e2400 60%)}
+.hero>div{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:36px 64px}
+.hero .key{font-size:clamp(64px,8.6vw,136px);line-height:1.08}
+.hero .key+.lead{margin-top:.35em}
+.hero .say{max-width:34ch}
+.hero .say p{margin-bottom:20px}
+
+.cut{position:relative;height:min(82svh,56vw);min-height:460px;overflow:hidden;background:var(--plum)}
+.cut .title{position:absolute;inset:0;display:grid;place-content:center;text-align:center;clip-path:inset(0 0 0 var(--at,50%))}
+.cut .title .key{font-size:clamp(64px,11vw,176px);line-height:1.1}
+.cut hr{position:absolute;top:0;bottom:0;left:var(--at,50%);width:1px;margin:0;border:0;overflow:visible;background:var(--blush)}
+.cut hr::after{content:"";position:absolute;top:50%;left:-22px;width:45px;height:45px;margin-top:-22px;border:1px solid var(--blush);border-radius:50%;background:#1e1e2466}
+.cut input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cut:focus-within hr{background:var(--gold);width:3px}
+.cut span.tag{position:absolute;bottom:24px;pointer-events:none}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(36px,5vw,72px)}
+.intro h2{margin:0}
+#edit{padding-inline:0;padding-bottom:0}
+#edit .intro{padding:0 var(--gut)}
+
+.job{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px 64px;align-items:baseline;padding:34px 0;border-top:1px solid #f4e3dc33;text-decoration:none}
+.job:last-of-type{border-bottom:1px solid #f4e3dc33}
+.job h3{font:italic 400 clamp(34px,4.2vw,62px)/1.1 "Instrument Serif",Georgia,serif;transition:color .25s}
+.job:hover h3{color:var(--gold)}
+.reel{position:relative;aspect-ratio:16/9;max-height:84svh;width:100%;margin-top:clamp(48px,6vw,96px);background:var(--plum);display:grid;place-items:center;overflow:hidden}
+.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reel button{position:absolute;inset:0;width:100%;border:0;background:radial-gradient(circle at 70% 20%,#6d2f5c,var(--plum) 45%,#2b1527);color:inherit;font:italic 400 clamp(32px,4.4vw,64px)/1.1 "Instrument Serif",Georgia,serif;cursor:pointer;transition:color .25s}
+.reel button:hover{color:var(--gold)}
+.reel button:focus-visible{outline-offset:-8px}
+.reel+p{margin-top:16px}
+
+.light{background:var(--blush);color:var(--char)}
+.light .key{color:var(--plum)}
+.for{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:8px 64px;padding:32px 0;border-top:1px solid #4b1d3f44}
+.for h3{font:400 28px/1.3 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;color:var(--plum)}
+.for dt{font:italic 400 22px/1.3 "Instrument Serif",Georgia,serif;color:var(--plum)}
+
+#start{background:var(--plum)}
+.brief{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(48px,8vw,128px);align-items:start}
+.say2{font:italic 400 clamp(30px,3.6vw,52px)/1.5 "Instrument Serif",Georgia,serif}
+select{appearance:none;max-width:100%;min-height:48px;padding:0 .7em 0 0;border:0;border-bottom:1px solid var(--gold);border-radius:0;field-sizing:content;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23E0A458'/%3E%3C/svg%3E") right 2px center/14px no-repeat;color:var(--gold);font:inherit;line-height:1.25;cursor:pointer}
+option{font:400 17px "DM Sans",system-ui,sans-serif;color:var(--char);background:var(--blush)}
+.brief p{margin-bottom:20px}
+#said{display:block;margin-top:20px;min-height:1.65em}
+footer{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding:32px var(--gut)}
+footer a{margin-left:28px;text-underline-offset:4px}
+
+@media(max-width:820px){
+ html{-webkit-text-size-adjust:100%}
+ .intro,.for,.brief,.job{grid-template-columns:minmax(0,1fr)}
+ .hero .key{font-size:clamp(64px,24vw,150px)}
+ .key{font-size:clamp(52px,15vw,96px)}
+ .lead{font-size:clamp(30px,8.4vw,48px)}
+ .cut{height:125vw;max-height:80svh}
+ .cut .title .key{font-size:20vw}
+ .reel{aspect-ratio:4/5}
+}
+@media(max-width:560px){
+ section{padding-block:80px}
+ header{padding-block:16px}
+ nav{gap:20px}
+ .hero{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+ .hero .say{width:100%;max-width:none}
+ .hero .link,.brief .link{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px 20px;border:1px solid var(--gold)}
+ .hero .link,#copy{background:var(--gold);color:var(--char)}
+ .job{grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;padding:28px 0}
+ .job p{grid-column:1/-1;grid-row:2}
+ .for{gap:14px}
+ .for>dl{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:baseline}
+ .say2{font-size:32px;line-height:1.6}
+ footer{flex-direction:column;padding-bottom:max(32px,env(safe-area-inset-bottom))}
+ footer a{display:inline-block;margin:0 24px 0 0;padding:10px 0}
+}
+@media(max-width:379px){nav a:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><a href="#top">Editor Umaima</a><nav aria-label="Main"><a href="#work">Work</a><a href="#start">Start a Reel</a></nav></header>
+<main>
+
+<section class="hero" id="top">
+  <canvas data-silk="hero" aria-hidden="true"></canvas>
+  <div>
+    <h1><span class="lead">I never show</span> <span class="key">my face</span> <span class="lead">and you don’t have to show yours.</span></h1>
+    <div class="say"><p>I’m Umaima. I edit Reels for people who would rather let the work speak.</p><a class="link" href="#start">Start a Reel</a></div>
+  </div>
+</section>
+
+<section id="edit">
+  <div class="intro"><h2><span class="lead">what changes in</span> <span class="key">the edit</span></h2><p>Colour, contrast, a first line worth stopping for. Drag across to compare. This is a sample shot, not client work.</p></div>
+  <div class="cut" id="cut">
+    <canvas data-silk="cut" aria-hidden="true"></canvas>
+    <div class="title" aria-hidden="true"><span class="lead">made to be</span><span class="key">felt</span></div>
+    <hr><span class="tag" style="left:var(--gut)">Raw</span><span class="tag" style="right:var(--gut)">Edited</span>
+    <input type="range" id="split" min="0" max="100" value="24" aria-label="Compare raw and edited shot">
+  </div>
+</section>
+
+<section id="work">
+  <h2><span class="lead">selected</span> <span class="key">work</span></h2>
+  <a class="job" href="https://www.instagram.com/editor.umaima/"><h3>The Ruby Set</h3><p>Jewellery. Still photos turned into a product film.</p><span>Instagram</span></a>
+  <a class="job" href="https://www.instagram.com/editor.umaima/"><h3>SR Solutions</h3><p>Brand intro, from storyboard to final cut.</p><span>Instagram</span></a>
+  <div class="reel" id="reel"><button type="button" id="play">Play the portfolio</button></div>
+  <p><a class="link" href="https://drive.google.com/file/d/1umG9Qf82pp1yHIcZ3_wcfLLZ16n-S-u5/view?usp=sharing">Open it in Google Drive</a></p>
+</section>
+
+<section class="light">
+  <h2><span class="lead">you stay</span> <span class="key">off camera</span></h2>
+  <div class="for"><h3>Coaches</h3><dl><dt>Send</dt><dd>A voice note with one tip your clients always ask about.</dd></dl><dl><dt>Receive</dt><dd>Your voice over considered footage and moving text.</dd></dl></div>
+  <div class="for"><h3>Creators</h3><dl><dt>Send</dt><dd>Clips of your hands, your desk or your product.</dd></dl><dl><dt>Receive</dt><dd>A clear opening, clean cuts and captions.</dd></dl></div>
+  <div class="for"><h3>Real estate</h3><dl><dt>Send</dt><dd>A phone walk-through or listing photos.</dd></dl><dl><dt>Receive</dt><dd>A property film that opens on the best room.</dd></dl></div>
+</section>
+
+<section id="start">
+  <h2><span class="lead">begin with</span> <span class="key">a message</span></h2>
+  <div class="brief">
+    <form id="form" class="say2">
+      <select id="who" aria-label="What you do"><option>I’m a coach</option><option>I’m a creator</option><option>I work in real estate</option><option>I run a business</option></select>
+      and I’d like a Reel to
+      <select id="goal" aria-label="What the Reel should do"><option>bring in clients</option><option>show a product</option><option>teach a tip</option><option>grow my page</option></select>.
+      I have
+      <select id="have" aria-label="What you can send"><option>raw clips</option><option>photos</option><option>a voice note</option><option>just an idea so far</option></select>.
+    </form>
+    <div>
+      <p>Change the gold words, copy the message, and send it to me on Instagram. I’ll reply there and you can share your files.</p>
+      <div class="row"><button class="link" id="copy" type="button">Copy message</button><a class="link" href="https://ig.me/m/editor.umaima">Open Instagram DM</a><a class="link" id="mail" href="mailto:editorumaima@gmail.com">Send by email</a></div>
+      <span id="said" role="status"></span>
+    </div>
+  </div>
+</section>
+</main>
+<footer><span>Editor Umaima</span><span><a href="https://www.instagram.com/editor.umaima/">Instagram</a><a href="mailto:editorumaima@gmail.com">editorumaima@gmail.com</a></span></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  let split = .24;
+
+  // Silk: folds are a height field, lit like satin. "split" shows the ungraded side.
+  const frag = `precision highp float;
+uniform vec2 r;uniform float t,s;
+float h(vec2 p){
+  p+=.42*vec2(sin(p.y*1.2+t),cos(p.x*.9-t*.8));
+  p+=.20*vec2(sin(p.y*2.3-t*.7+p.x),cos(p.x*2.1+t*.9));
+  float a=p.x*2.6+p.y*1.5;
+  return sin(a)*.5+sin(a*2.1+sin(p.y*1.7)*1.3)*.17+sin(a*4.3+p.y*2.+sin(p.x*1.9+t)*1.6)*.05;
+}
+float n(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){
+  vec2 q=gl_FragCoord.xy/r;float raw=step(q.x,s);
+  vec2 p=(gl_FragCoord.xy-.5*r)/min(r.y,r.x*1.2)*1.7;
+  float e=.004;float c=h(p);
+  vec3 N=normalize(vec3(-(h(p+vec2(e,0.))-c)/e,-(h(p+vec2(0.,e))-c)/e,1.9));
+  vec3 L=normalize(vec3(.55,.6,.75)),V=vec3(0.,0.,1.);
+  float d=max(dot(N,L),0.),sp=max(dot(N,normalize(L+V)),0.);
+  float rim=pow(1.-N.z,2.2);
+  vec3 ch=vec3(.050,.040,.055),pl=vec3(.294,.114,.247),go=vec3(.878,.643,.345),bl=vec3(.957,.890,.863);
+  vec3 g=mix(ch,pl*1.15,smoothstep(.12,.95,d));
+  g+=mix(pl,go,.22)*.34*pow(sp,7.)+mix(go,bl,.3)*.44*pow(sp,30.)+go*.10*rim*d;
+  g=mix(vec3(dot(g,vec3(.3,.59,.11))),g,.86);
+  g*=.72+.28*smoothstep(-.7,.5,c);
+  float y=dot(g,vec3(.3,.59,.11));
+  vec3 f=mix(vec3(y),g,.22)*.62+.20;
+  g=mix(g,f,raw);
+  g+=(n(gl_FragCoord.xy+fract(t)*91.)-.5)*mix(.022,.05,raw);
+  gl_FragColor=vec4(g,1.);
+}`;
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.querySelectorAll('canvas').forEach(cv => {
+    const gl = cv.getContext('webgl', { antialias: false });
+    if (!gl) { cv.remove(); return; }
+    const prog = gl.createProgram();
+    [[gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'], [gl.FRAGMENT_SHADER, frag]].forEach(([type, src]) => {
+      const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(prog, sh);
+    });
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { cv.remove(); return; }
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, 'a');
+    gl.vertexAttribPointer(gl.getAttribLocation(prog, 'a'), 2, gl.FLOAT, false, 0, 0);
+    const u = k => gl.getUniformLocation(prog, k), R = u('r'), T = u('t'), P = u('s'), cut = cv.dataset.silk === 'cut';
+    let seen = false, queued = false;
+    const paint = now => {
+      queued = false;
+      const k = innerWidth < 821 ? 1 : Math.min(devicePixelRatio || 1, 1.5), w = Math.round(cv.clientWidth * k), hh = Math.round(cv.clientHeight * k);
+      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
+      gl.viewport(0, 0, w, hh);
+      gl.uniform2f(R, w, hh); gl.uniform1f(T, (cut ? 9 : 2) + (still ? 0 : now * .00009)); gl.uniform1f(P, cut ? split : -1);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (seen && !still) ask();
+    };
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+    new IntersectionObserver(([x]) => { seen = x.isIntersecting; if (seen) ask(); }).observe(cv);
+    new ResizeObserver(ask).observe(cv);
+    if (cut) $('split').addEventListener('input', ask);
+    ask();
+  });
+
+  const slide = () => { split = $('split').value / 100; $('cut').style.setProperty('--at', split * 100 + '%'); };
+  $('split').addEventListener('input', slide); slide();
+  // Drag anywhere on the picture, not only on the line; vertical swipes still scroll
+  const drag = e => {
+    if (e.type === 'pointermove' && !e.buttons) return;
+    const b = $('cut').getBoundingClientRect();
+    $('split').value = Math.max(0, Math.min(100, (e.clientX - b.left) / b.width * 100));
+    $('split').dispatchEvent(new Event('input'));
+  };
+  $('split').addEventListener('pointermove', drag); $('split').addEventListener('click', drag);
+
+  $('play').addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://drive.google.com/file/d/1umG9Qf82pp1yHIcZ3_wcfLLZ16n-S-u5/preview';
+    f.title = 'Editor Umaima portfolio video'; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true;
+    $('reel').replaceChildren(f);
+  });
+
+  // Browsers without field-sizing: fit each menu to its chosen words
+  if (!CSS.supports('field-sizing', 'content')) {
+    const pen = document.createElement('canvas').getContext('2d');
+    const fit = () => document.querySelectorAll('select').forEach(x => { const c = getComputedStyle(x); pen.font = `italic ${c.fontSize} ${c.fontFamily}`; x.style.width = pen.measureText(x.value).width + parseFloat(c.fontSize) * .8 + 'px'; });
+    $('form').addEventListener('change', fit); addEventListener('resize', fit); document.fonts.ready.then(fit); fit();
+  }
+
+  const text = () => `EDIT. Hi Umaima! ${$('who').value} and I’d like a Reel to ${$('goal').value}. I have ${$('have').value}.`;
+  const write = () => { $('said').textContent = ''; $('mail').href = 'mailto:editorumaima@gmail.com?subject=' + encodeURIComponent('EDIT: new Reel') + '&body=' + encodeURIComponent(text()); };
+  $('form').addEventListener('change', write); $('form').addEventListener('submit', e => e.preventDefault()); write();
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(text()); $('said').textContent = 'Message copied. Paste it into the DM.'; }
+    catch { $('said').textContent = text(); }
+  });
+}
+</script>
+</body>
+</html>
