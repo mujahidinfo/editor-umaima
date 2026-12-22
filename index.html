@@ -91,6 +91,10 @@ footer a{margin-left:28px;text-underline-offset:4px}
 
 @media(max-width:820px){
  html{-webkit-text-size-adjust:100%}
+ /* No gold on phones: blush carries every accent */
+ :root{--gold:var(--blush)}
+ .say2{color:#f4e3dca6}
+ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23F4E3DC'/%3E%3C/svg%3E")}
  .intro,.for,.brief,.job{grid-template-columns:minmax(0,1fr)}
  .hero .key{font-size:clamp(64px,24vw,150px)}
  .key{font-size:clamp(52px,15vw,96px)}
@@ -105,7 +109,7 @@ footer a{margin-left:28px;text-underline-offset:4px}
  nav{gap:20px}
  .hero{padding-bottom:max(28px,env(safe-area-inset-bottom))}
  .hero .say{width:100%;max-width:none}
- .hero .link,.brief .link{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px 20px;border:1px solid var(--gold)}
+ .hero .link,.brief .link{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px 20px;border:1px solid #f4e3dc73}
  .hero .link,#copy{background:var(--blush);border-color:var(--blush);color:var(--char)}
  .job{grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;padding:28px 0}
  .job p{grid-column:1/-1;grid-row:2}
@@ -167,7 +171,7 @@ footer a{margin-left:28px;text-underline-offset:4px}
       <select id="have" aria-label="What you can send"><option>raw clips</option><option>photos</option><option>a voice note</option><option>just an idea so far</option></select>.
     </form>
     <div>
-      <p>Change the gold words, copy the message, and send it to me on Instagram. I’ll reply there and you can share your files.</p>
+      <p>Change the underlined words, copy the message, and send it to me on Instagram. I’ll reply there and you can share your files.</p>
       <div class="row"><button class="link" id="copy" type="button">Copy message</button><a class="link" href="https://ig.me/m/editor.umaima">Open Instagram DM</a><a class="link" id="mail" href="mailto:editorumaima@gmail.com">Send by email</a></div>
       <span id="said" role="status"></span>
     </div>
