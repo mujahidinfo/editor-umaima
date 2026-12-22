@@ -86,7 +86,18 @@ select{appearance:none;max-width:100%;min-height:48px;padding:0 .7em 0 0;border:
 option{font:400 17px "DM Sans",system-ui,sans-serif;color:var(--char);background:var(--blush)}
 .brief p{margin-bottom:20px}
 #said{display:block;margin-top:20px;min-height:1.65em}
-footer{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding:32px var(--gut)}
+[hidden]{display:none!important}
+.join{display:grid;gap:30px}
+.join label{display:block;font-weight:500}
+.join input,.join select{display:block;width:100%;min-height:52px;margin-top:4px;padding:8px 0;border:0;border-bottom:1px solid #f4e3dc73;border-radius:0;background-color:transparent;color:var(--blush);font:400 19px/1.4 "DM Sans",system-ui,sans-serif}
+.join select{field-sizing:fixed;padding-right:24px}
+.join input::placeholder{color:#f4e3dc99}
+.join input:focus,.join select:focus{border-color:var(--blush)}
+.join .link{justify-self:start}
+#done:focus{outline:none}
+#done .lead{margin-bottom:16px}
+#done q{display:block;margin:20px 0;padding:20px;border:1px solid #f4e3dc33;quotes:none;overflow-wrap:anywhere}
+footer{border-top:1px solid #f4e3dc33;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding:32px var(--gut)}
 footer a{margin-left:28px;text-underline-offset:4px}
 
 @media(max-width:820px){
@@ -109,8 +120,8 @@ footer a{margin-left:28px;text-underline-offset:4px}
  nav{gap:20px}
  .hero{padding-bottom:max(28px,env(safe-area-inset-bottom))}
  .hero .say{width:100%;max-width:none}
- .hero .link,.brief .link{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px 20px;border:1px solid #f4e3dc73}
- .hero .link,#copy{background:var(--blush);border-color:var(--blush);color:var(--char)}
+ .hero .link,.brief .link,.join .link{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px 20px;border:1px solid #f4e3dc73}
+ .hero .link,#copy,#joinbtn,#dm{background:var(--blush);border-color:var(--blush);color:var(--char)}
  .job{grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;padding:28px 0}
  .job p{grid-column:1/-1;grid-row:2}
  .for{gap:14px}
@@ -174,6 +185,29 @@ footer a{margin-left:28px;text-underline-offset:4px}
       <p>Change the underlined words, copy the message, and send it to me on Instagram. I’ll reply there and you can share your files.</p>
       <div class="row"><button class="link" id="copy" type="button">Copy message</button><a class="link" href="https://ig.me/m/editor.umaima">Open Instagram DM</a><a class="link" id="mail" href="mailto:editorumaima@gmail.com">Send by email</a></div>
       <span id="said" role="status"></span>
+    </div>
+  </div>
+</section>
+
+<section id="waitlist">
+  <div class="brief">
+    <div>
+      <h2><span class="lead">not ready yet? join the</span> <span class="key">waitlist</span></h2>
+      <p>Leave your details and I’ll message you on Instagram when I open new spots.</p>
+    </div>
+    <div>
+      <form id="join" class="join">
+        <label for="jname">Name<input id="jname" autocomplete="name" maxlength="60" required></label>
+        <label for="jinsta">Instagram<input id="jinsta" placeholder="@yourname" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="31" pattern="\s*@?[A-Za-z0-9._]{1,30}\s*" title="Your Instagram username, like @yourname" required></label>
+        <label for="jneed">What do you do?<select id="jneed"><option>Coaching</option><option>Content creation</option><option>Real estate</option><option>Something else</option></select></label>
+        <button class="link" id="joinbtn">Join the waitlist</button>
+      </form>
+      <div id="done" tabindex="-1" hidden>
+        <span class="lead">One step left.</span>
+        <p id="donetext"></p>
+        <q id="jmsg"></q>
+        <div class="row"><a class="link" id="dm" href="https://ig.me/m/editor.umaima">Open Instagram DM</a><a class="link" id="jmail" href="#">Send by email</a><button class="link" id="again" type="button">Edit my details</button></div>
+      </div>
     </div>
   </div>
 </section>
@@ -268,7 +302,7 @@ void main(){
   // Browsers without field-sizing: fit each menu to its chosen words
   if (!CSS.supports('field-sizing', 'content')) {
     const pen = document.createElement('canvas').getContext('2d');
-    const fit = () => document.querySelectorAll('select').forEach(x => { const c = getComputedStyle(x); pen.font = `italic ${c.fontSize} ${c.fontFamily}`; x.style.width = pen.measureText(x.value).width + parseFloat(c.fontSize) * .8 + 'px'; });
+    const fit = () => document.querySelectorAll('.say2 select').forEach(x => { const c = getComputedStyle(x); pen.font = `italic ${c.fontSize} ${c.fontFamily}`; x.style.width = pen.measureText(x.value).width + parseFloat(c.fontSize) * .8 + 'px'; });
     $('form').addEventListener('change', fit); addEventListener('resize', fit); document.fonts.ready.then(fit); fit();
   }
 
@@ -279,6 +313,19 @@ void main(){
     try { await navigator.clipboard.writeText(text()); $('said').textContent = 'Message copied. Paste it into the DM.'; }
     catch { $('said').textContent = text(); }
   });
+
+  // Waitlist: nothing is stored here. The answers become a message the visitor sends to Umaima.
+  $('join').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = `WAITLIST. Hi Umaima! I’m ${$('jname').value.trim()} (@${$('jinsta').value.trim().replace(/^@/, '')}). I do: ${$('jneed').value.toLowerCase()}. Please add me to your waitlist.`;
+    $('jmsg').textContent = msg;
+    $('jmail').href = 'mailto:editorumaima@gmail.com?subject=' + encodeURIComponent('WAITLIST') + '&body=' + encodeURIComponent(msg);
+    let copied = true;
+    try { await navigator.clipboard.writeText(msg); } catch { copied = false; }
+    $('donetext').textContent = copied ? 'Your message is copied. Paste it into my DM and send it to join.' : 'Copy this message, then send it to me by DM to join.';
+    $('join').hidden = true; $('done').hidden = false; $('done').focus();
+  });
+  $('again').addEventListener('click', () => { $('done').hidden = true; $('join').hidden = false; $('jname').focus(); });
 }
 </script>
 </body>
