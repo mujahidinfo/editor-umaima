@@ -1,0 +1,66 @@
+@import '@fontsource-variable/instrument-sans/wdth.css';
+
+:root {
+  --pink: #e6a9ae;      /* the studio backdrop */
+  --petal: #f7e4e5;     /* light on silk */
+  --ruby: #a00f1f;      /* the silk */
+  --wine: #35070f;      /* silk in shadow */
+  --gut: clamp(20px, 4vw, 64px);
+  --gap: clamp(88px, 12vw, 176px);
+  --ease: cubic-bezier(.23, 1, .32, 1);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--pink);
+  color: var(--wine);
+  font: 450 18px/1.55 'Instrument Sans Variable', system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3, p, dl, dd, ul, ol, fieldset, figure { margin: 0; padding: 0; border: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+button, input, select { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+::selection { background: var(--ruby); color: var(--petal); }
+
+h1, h2, h3 { font-stretch: 86%; font-weight: 560; letter-spacing: -.028em; line-height: .98; text-wrap: balance; }
+h2 { font-size: clamp(44px, 6.6vw, 112px); }
+p { max-width: 46ch; text-wrap: pretty; }
+
+.section { padding: var(--gap) var(--gut); }
+.wine { background: var(--wine); color: var(--petal); }
+.petal { background: var(--petal); }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 54px; padding: 12px 26px;
+  border: 0; border-radius: 27px;
+  background: var(--ruby); color: #fff;
+  font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none;
+  cursor: pointer; transition: background .2s, transform .2s var(--ease);
+}
+.button:hover { background: var(--wine); }
+.button:active { transform: scale(.98); }
+.button.quiet { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.button.quiet:hover { background: #35070f14; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* A vertical Reel frame */
+.reel { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: clamp(14px, 1.6vw, 24px); background: var(--wine); }
+.reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .actions .button { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

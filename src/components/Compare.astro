@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import ring from '../assets/ring-wide.png';
+---
+<section class="compare" id="compare">
+  <div class="text">
+    <h2>Same shot, graded</h2>
+    <p>Drag across to compare. This is a sample shot, not client work.</p>
+  </div>
+  <div class="frame">
+  <Image src={ring} alt="A ruby ring resting on pink silk." widths={[800, 1400, 2000]} sizes="100vw" />
+  <div class="before" aria-hidden="true"><Image src={ring} alt="" widths={[800, 1400, 2000]} sizes="100vw" /></div>
+  <span class="tag raw">Raw</span><span class="tag done">Edited</span>
+  <div class="line" aria-hidden="true"></div>
+  <input type="range" id="split" min="0" max="100" value="38" aria-label="Compare the raw and edited shot" />
+  </div>
+</section>
+
+<style>
+  .compare { position: relative; background: #dfb9bb; }
+  .frame { position: relative; height: min(100svh, 62vw); min-height: 560px; overflow: hidden; }
+  .compare :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--at, 38%)) 0 0); }
+  .before :global(img) { filter: saturate(.25) contrast(.62) brightness(.92); }
+  .text { position: absolute; z-index: 1; left: var(--gut); top: clamp(40px, 5vw, 80px); pointer-events: none; }
+  .text h2 { max-width: 6.4em; }
+  .text p { margin-top: 20px; max-width: 30ch; }
+  .tag { position: absolute; bottom: 24px; font-size: 20px; font-weight: 600; pointer-events: none; }
+  .raw { left: var(--gut); } .done { right: var(--gut); }
+  .line { position: absolute; top: 0; bottom: 0; left: var(--at, 38%); width: 2px; margin-left: -1px; background: #fff; }
+  .line::after { content: ''; position: absolute; top: 62%; left: 50%; width: 52px; height: 52px; margin: -26px; border-radius: 50%; background: #fff; box-shadow: 0 6px 24px #35070f40; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .compare:has(input:focus-visible) .line::after { outline: 3px solid var(--wine); outline-offset: 3px; }
+  @media (max-width: 760px) { 
+    .text { position: static; padding: 72px var(--gut) 32px; }
+    .frame { min-height: 0; height: 118vw; }
+    .compare :global(img) { object-position: 76% 50%; }
+  }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>('#compare .frame')!;
+  const range = document.querySelector<HTMLInputElement>('#split')!;
+  const draw = () => box.style.setProperty('--at', `${range.value}%`);
+  range.addEventListener('input', draw);
+  // Drag anywhere on the picture, not only on the line. Vertical swipes still scroll.
+  const drag = (e: MouseEvent) => {
+    if (e.type === 'pointermove' && !e.buttons) return;
+    const b = box.getBoundingClientRect();
+    range.value = String(Math.max(0, Math.min(100, ((e.clientX - b.left) / b.width) * 100)));
+    draw();
+  };
+  range.addEventListener('pointermove', drag);
+  range.addEventListener('click', drag);
+  draw();
+</script>

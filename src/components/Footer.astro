@@ -1,0 +1,14 @@
+---
+import { site } from '../site';
+---
+<footer class="wine">
+  <span>{site.name}</span>
+  <nav aria-label="Contact"><a href={site.instagram}>Instagram</a><a href={`mailto:${site.email}`}>{site.email}</a></nav>
+</footer>
+
+<style>
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 20px var(--gut) max(32px, env(safe-area-inset-bottom)); }
+  span { padding: 10px 0; font-weight: 600; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 28px; }
+  a { padding: 10px 0; }
+</style>
