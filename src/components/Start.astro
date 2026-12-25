@@ -20,9 +20,9 @@ import { site } from '../site';
 </section>
 
 <style>
-  form { margin: clamp(40px, 5vw, 72px) 0 clamp(44px, 5vw, 72px); font-size: clamp(30px, 4.3vw, 70px); line-height: 1.42; font-weight: 520; font-stretch: 88%; letter-spacing: -.03em; max-width: 21em; }
-  select { appearance: none; max-width: 100%; padding: 0 .75em 0 0; border: 0; border-bottom: 2px solid currentColor; border-radius: 0; field-sizing: content; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.500 1.500 6 6l4.500-4.500' fill='none' stroke='%23a00f1f' stroke-width='2'/%3E%3C/svg%3E") right .1em center / .42em no-repeat; color: var(--ruby); font: inherit; font-stretch: inherit; letter-spacing: inherit; line-height: 1.2; cursor: pointer; }
-  option { font-size: 18px; letter-spacing: 0; color: var(--wine); background: #fff; }
+  form { margin: clamp(40px, 5vw, 72px) 0 clamp(44px, 5vw, 72px); font: 400 clamp(29px, 3.9vw, 64px)/1.5 var(--display); word-spacing: .04em; letter-spacing: -.012em; max-width: 21em; }
+  select { appearance: none; max-width: 100%; padding: 0 .75em 0 0; border: 0; border-bottom: 2px solid currentColor; border-radius: 0; field-sizing: content; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.500 1.500 6 6l4.500-4.500' fill='none' stroke='%23a00f1f' stroke-width='2'/%3E%3C/svg%3E") right .1em center / .42em no-repeat; color: var(--ruby); font: inherit; letter-spacing: inherit; line-height: 1.2; cursor: pointer; }
+  option { font: 450 18px 'Instrument Sans Variable', system-ui, sans-serif; letter-spacing: 0; color: var(--wine); background: #fff; }
   .send { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 64px; align-items: start; }
   #said { min-height: 1.55em; margin-top: 14px; }
   @media (max-width: 1000px) { .send { grid-template-columns: minmax(0, 1fr); } }

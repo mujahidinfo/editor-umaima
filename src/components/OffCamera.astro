@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-import mic from '../assets/mic.png';
-import bottle from '../assets/bottle.png';
-import house from '../assets/house.png';
+import mic from '../assets/mic.webp';
+import bottle from '../assets/bottle.webp';
+import house from '../assets/house.webp';
 
 const kinds = [
   { id: 'coach', name: 'Coaches', img: mic, alt: 'A microphone under plum silk.', send: 'A voice note with one tip your clients always ask about.', get: 'Your voice over considered footage and moving text.' },
@@ -36,14 +36,14 @@ const kinds = [
   fieldset { align-self: center; display: grid; }
   label { position: relative; cursor: pointer; }
   label input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-  label span { display: block; padding: 10px 0; font-size: clamp(38px, 4.7vw, 78px); font-weight: 560; font-stretch: 86%; letter-spacing: -.035em; line-height: 1.02; color: #35070f; opacity: .6; transition: color .25s, opacity .25s; }
+  label span { display: block; padding: 10px 0; font: 400 clamp(38px, 4.5vw, 74px)/1.08 var(--display); letter-spacing: -.018em; color: #35070f; opacity: .6; transition: color .25s, opacity .25s; }
   label:hover span { opacity: 1; }
   input:checked + span { color: var(--ruby); opacity: 1; }
   input:focus-visible + span { outline: 3px solid var(--wine); outline-offset: 2px; }
   .stage { width: 100%; }
   .stage :global(img) { visibility: hidden; clip-path: inset(100% 0 0 0); transition: clip-path .6s var(--ease), visibility 0s .6s; }
   dl { grid-column: 3; grid-row: 1; visibility: hidden; }
-  dt { font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
+  dt { font: 400 28px/1.2 var(--display); }
   dd { margin: 6px 0 28px; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; max-width: 30ch; }
   dd:last-child { margin-bottom: 0; }
 

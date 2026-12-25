@@ -1,3 +1,4 @@
+@import '@fontsource/gloock/latin-400.css';
 @import '@fontsource-variable/instrument-sans/wdth.css';
 
 :root {
@@ -5,6 +6,7 @@
   --petal: #f7e4e5;     /* light on silk */
   --ruby: #a00f1f;      /* the silk */
   --wine: #35070f;      /* silk in shadow */
+  --display: 'Gloock', 'Bodoni 72', Didot, Georgia, serif;
   --gut: clamp(20px, 4vw, 64px);
   --gap: clamp(88px, 12vw, 176px);
   --ease: cubic-bezier(.23, 1, .32, 1);
@@ -29,8 +31,8 @@ button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 ::selection { background: var(--ruby); color: var(--petal); }
 
-h1, h2, h3 { font-stretch: 86%; font-weight: 560; letter-spacing: -.028em; line-height: .98; text-wrap: balance; }
-h2 { font-size: clamp(44px, 6.6vw, 112px); }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -.014em; word-spacing: .05em; line-height: 1.02; text-wrap: balance; }
+h2 { font-size: clamp(42px, 6.2vw, 106px); }
 p { max-width: 46ch; text-wrap: pretty; }
 
 .section { padding: var(--gap) var(--gut); }
