@@ -1,7 +1,9 @@
 import { defineConfig } from 'astro/config';
 
-// The deploy workflow sets these from the repository's GitHub Pages address.
+// Vercel provides the production domain at build time, custom domains included.
+// It is used for the canonical link and the share image.
+const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export default defineConfig({
-  site: process.env.SITE || 'https://mujahidinfo.github.io',
-  base: process.env.BASE || '/editor-umaima',
+  site: domain ? `https://${domain}` : 'http://localhost:4321',
 });

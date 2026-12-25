@@ -6,7 +6,7 @@ Needs Node 22.23.4 or newer.
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321/editor-umaima
+npm run dev      # http://localhost:4321
 npm run build    # type-check, then write dist/
 ```
 
@@ -17,7 +17,6 @@ npm run build    # type-check, then write dist/
 
 ## Publishing
 
-`.github/workflows/deploy.yml` builds and publishes every push to `main`. In the
-repository settings, under Pages, set the source to **GitHub Actions** once.
-The address and folder come from the Pages settings. For local builds they
-default to the values in `astro.config.mjs`.
+Hosted on [Vercel](https://vercel.com). Import this repository once and keep the
+detected Astro settings (build `npm run build`, output `dist`). Every push to
+`main` then goes live. Share links use the production domain automatically.
