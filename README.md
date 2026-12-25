@@ -13,7 +13,8 @@ npm run build    # type-check, then write dist/
 - Contact details, links and the portfolio film: `src/site.ts`
 - Page sections: `src/components/`, in order in `src/pages/index.astro`
 - Colours and shared styles: `src/styles/global.css`
-- Art: `src/assets/`, original renders made in Blender with the scripts in `art/`
+- Pictures: `src/assets/ig/`, cut out from the covers on @editor.umaima. `art/` and the
+  other files in `src/assets/` belong to the previous design and are not used
 
 ## Publishing
 

@@ -1,13 +1,15 @@
 ---
+import { Image } from 'astro:assets';
+import figure from '../assets/ig/figure-offer.webp';
 import { site } from '../site';
 ---
-<section class="section wine" id="waitlist">
+<section class="section plum" id="waitlist">
   <div class="wrap">
-    <div>
-      <h2>Not ready yet?</h2>
-      <p class="why">Join the waitlist and I’ll message you on Instagram when I open new spots.</p>
+    <div class="intro">
+      <h2><em>not ready yet? join the</em> <span class="key"><span>Waitlist</span></span></h2>
+      <p class="big">I’ll message you on Instagram when I open new spots.</p>
     </div>
-    <div>
+    <div class="card">
       <form id="join">
         <label for="jname">Name<input id="jname" autocomplete="name" maxlength="60" required /></label>
         <label for="jinsta">Instagram<input id="jinsta" placeholder="@yourname" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="31" pattern="\s*@?[A-Za-z0-9._]{1,30}\s*" title="Your Instagram username, like @yourname" required /></label>
@@ -25,26 +27,35 @@ import { site } from '../site';
         </div>
       </div>
     </div>
+    <Image src={figure} alt="Umaima, veiled, sitting in a leather armchair with one hand held out." widths={[480, 720]} sizes="(max-width: 760px) 90vw, 42vw" />
   </div>
 </section>
 
 <style>
-  .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(48px, 8vw, 128px); align-items: start; }
-  .why { margin-top: 28px; font-size: clamp(18px, 1.5vw, 22px); max-width: 34ch; }
+  .section { padding-bottom: 0; overflow: hidden; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(24px, 3vw, 56px); }
+  .intro { grid-column: 1 / -1; }
+  .intro p { margin-top: 24px; max-width: 34ch; }
+  .card { position: relative; z-index: 1; align-self: start; margin: clamp(40px, 5vw, 72px) 0 var(--gap); padding: clamp(24px, 3vw, 44px); border-radius: clamp(20px, 2vw, 32px); background: var(--grain) var(--blush); color: var(--charcoal); box-shadow: 0 40px 80px #1e1e2466; }
+  .wrap > :global(img) { align-self: end; justify-self: center; width: min(112%, 720px); max-width: none; margin-top: clamp(-260px, -16vw, 0px); }
   form { display: grid; gap: 22px; }
   label { font-weight: 600; }
-  input, select { display: block; width: 100%; height: 58px; margin-top: 8px; padding: 0 18px; border: 1.5px solid #e6a9ae99; border-radius: 12px; background: #4a1019; color: #fff; font-size: 19px; font-weight: 450; }
-  select { appearance: none; padding-right: 48px; background: #4a1019 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.500 1.500 6 6l4.500-4.500' fill='none' stroke='%23e6a9ae' stroke-width='1.500'/%3E%3C/svg%3E") right 18px center / 14px no-repeat; }
-  input::placeholder { color: #e6a9ae; opacity: 1; }
-  .button { background: var(--pink); color: var(--wine); justify-self: start; }
-  .button:hover { background: #fff; }
-  .button.quiet { background: none; color: var(--petal); }
-  .button.quiet:hover { background: #ffffff1a; }
-  h3 { font-size: clamp(34px, 3.4vw, 52px); }
+  input, select { display: block; width: 100%; height: 58px; margin-top: 8px; padding: 0 18px; border: 1.5px solid #4b1d3f8c; border-radius: 14px; background: #fffaf7; color: var(--charcoal); font-size: 18px; font-weight: 400; }
+  select { appearance: none; padding-right: 48px; background: #fffaf7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.500 1.500 6 6l4.500-4.500' fill='none' stroke='%234b1d3f' stroke-width='1.500'/%3E%3C/svg%3E") right 18px center / 14px no-repeat; }
+  input::placeholder { color: #6d5a66; opacity: 1; }
+  .card .button { background: var(--plum); color: var(--blush); }
+  .card .button:hover { background: var(--charcoal); }
+  .card .button.quiet { background: none; color: var(--plum); }
+  .card .button.quiet:hover { background: #4b1d3f14; }
+  h3 { font-size: clamp(34px, 3.4vw, 52px); color: var(--plum); }
   #done:focus { outline: none; }
   #done p { margin-top: 14px; }
-  blockquote { margin: 24px 0; padding: 22px; border-radius: 12px; background: #4a1019; overflow-wrap: anywhere; }
-  @media (max-width: 820px) { .wrap { grid-template-columns: minmax(0, 1fr); } form .button { justify-self: stretch; } }
+  blockquote { margin: 24px 0; padding: 22px; border-radius: 14px; background: #fffaf7; overflow-wrap: anywhere; }
+  @media (max-width: 760px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); }
+    .card { margin-bottom: 40px; }
+    .wrap > :global(img) { margin-top: 0; width: min(100%, 440px); }
+  }
 </style>
 
 <script>
@@ -62,14 +73,14 @@ import { site } from '../site';
     const msg = `WAITLIST. Hi Umaima! I’m ${name.value.trim()} (@${insta.value.trim().replace(/^@/, '')}). I do: ${need.value.toLowerCase()}. Please add me to your waitlist.`;
     el('jmsg').textContent = msg;
     el<HTMLAnchorElement>('jmail').href = mailto('WAITLIST', msg);
-    let copied = true;
-    try { await navigator.clipboard.writeText(msg); } catch { copied = false; }
-    el('donetext').textContent = copied
-      ? 'Your message is copied. Paste it into my DM and send it to join.'
-      : 'Copy this message, then send it to me by DM to join.';
+    el('donetext').textContent = 'Copy this message, then send it to me by DM to join.';
     form.hidden = true;
     done.hidden = false;
     done.focus();
+    try {
+      await navigator.clipboard.writeText(msg);
+      el('donetext').textContent = 'Your message is copied. Paste it into my DM and send it to join.';
+    } catch { /* the message stays on screen to copy by hand */ }
   });
   el('again').addEventListener('click', () => {
     done.hidden = true;

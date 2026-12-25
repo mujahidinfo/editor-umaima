@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import figure from '../assets/ig/figure-chest.webp';
+import { site } from '../site';
+---
+<section class="charcoal section" id="manage">
+  <h2><em>editing is only</em> <span class="key"><span>Half of it</span></span></h2>
+  <div class="halves">
+    <div class="half edit"><h3>Editing</h3><p>Cuts, captions and sound.</p></div>
+    <div class="half run"><h3>Managing</h3><p>Planning, posting and replies.</p></div>
+    <Image src={figure} alt="" widths={[500, 720]} sizes="(max-width: 760px) 90vw, 42vw" />
+  </div>
+  <div class="after">
+    <p class="big">One good Reel, then two weeks of silence, and people forget your page. I can plan the month, make the Reels and post them on time.</p>
+    <a class="button" href={site.dm}>Ask about page management</a>
+  </div>
+</section>
+
+<style>
+  .halves { position: relative; clip-path: inset(-240px 0 0 0); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1vw, 16px); margin-top: clamp(64px, 9vw, 140px); height: clamp(420px, 46vw, 720px); }
+  .half { border-radius: clamp(16px, 2vw, 32px); padding: clamp(22px, 3vw, 48px); }
+  .edit { background: var(--grain) var(--plum); }
+  .run { background: var(--grain) var(--gold); color: var(--plum); text-align: right; }
+  h3 { font-size: clamp(38px, 6vw, 100px); }
+  .half p { margin-top: 12px; font-size: clamp(17px, 1.45vw, 22px); line-height: 1.4; max-width: 15ch; }
+  .run p { margin-left: auto; }
+  .halves :global(img) { position: absolute; left: 50%; bottom: 0; height: 112%; width: auto; max-width: none; transform: translateX(-50%); }
+  .after { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px 48px; margin-top: clamp(32px, 4vw, 60px); }
+  @media (max-width: 760px) {
+    .halves { height: 142vw; }
+    .half { padding: 22px 16px; }
+    h3 { font-size: 10.5vw; }
+    .halves :global(img) { height: 74%; }
+    .after .button { width: 100%; }
+  }
+</style>

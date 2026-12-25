@@ -1,13 +1,13 @@
 ---
 import { site } from '../site';
 ---
-<section class="section petal" id="start">
-  <h2>Begin with a message</h2>
+<section class="section blush" id="start">
+  <h2><em>begin with</em> <span class="key"><span>A message</span></span></h2>
   <form id="brief">
     <select id="who" aria-label="What you do"><option>I’m a coach</option><option>I’m a creator</option><option>I work in real estate</option><option>I run a business</option></select>{' '}and I’d like a Reel to{' '}<select id="goal" aria-label="What the Reel should do"><option>bring in clients</option><option>show a product</option><option>teach a tip</option><option>grow my page</option></select>. I have{' '}<select id="have" aria-label="What you can send"><option>raw clips</option><option>photos</option><option>a voice note</option><option>just an idea so far</option></select>.
   </form>
   <div class="send">
-    <p>Change the red words, copy the message and send it to me on Instagram. I’ll reply there and you can share your files.</p>
+    <p class="big">Change the underlined words, copy the message and send it to me on Instagram. I’ll reply there and you can share your files.</p>
     <div>
       <div class="actions">
         <button class="button" id="copy" type="button">Copy message</button>
@@ -20,12 +20,12 @@ import { site } from '../site';
 </section>
 
 <style>
-  form { margin: clamp(40px, 5vw, 72px) 0 clamp(44px, 5vw, 72px); font: 400 clamp(29px, 3.9vw, 64px)/1.5 var(--display); word-spacing: .04em; letter-spacing: -.012em; max-width: 21em; }
-  select { appearance: none; max-width: 100%; padding: 0 .75em 0 0; border: 0; border-bottom: 2px solid currentColor; border-radius: 0; field-sizing: content; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.500 1.500 6 6l4.500-4.500' fill='none' stroke='%23a00f1f' stroke-width='2'/%3E%3C/svg%3E") right .1em center / .42em no-repeat; color: var(--ruby); font: inherit; letter-spacing: inherit; line-height: 1.2; cursor: pointer; }
-  option { font: 450 18px 'Instrument Sans Variable', system-ui, sans-serif; letter-spacing: 0; color: var(--wine); background: #fff; }
+  form { margin: clamp(36px, 4vw, 64px) 0 clamp(44px, 5vw, 72px); font: 500 clamp(27px, 3.5vw, 56px)/1.55 'DM Sans Variable', system-ui, sans-serif; letter-spacing: -.025em; max-width: 22em; }
+  select { appearance: none; max-width: 100%; padding: 0 .8em 0 .04em; border: 0; border-bottom: 3px solid var(--gold); border-radius: 0; field-sizing: content; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.500 1.500 6 6l4.500-4.500' fill='none' stroke='%234b1d3f' stroke-width='2'/%3E%3C/svg%3E") right .1em center / .42em no-repeat; color: var(--plum); font: italic 400 1.16em/1.2 var(--lead); letter-spacing: 0; cursor: pointer; }
+  option { font: 400 18px 'DM Sans Variable', system-ui, sans-serif; letter-spacing: 0; color: var(--charcoal); background: #fff; }
   .send { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 64px; align-items: start; }
   #said { min-height: 1.55em; margin-top: 14px; }
-  @media (max-width: 1000px) { .send { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 1180px) { .send { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <script>
@@ -40,7 +40,7 @@ import { site } from '../site';
     const pen = document.createElement('canvas').getContext('2d')!;
     const fit = () => form.querySelectorAll('select').forEach((s) => {
       const c = getComputedStyle(s);
-      pen.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
+      pen.font = `${c.fontStyle} ${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
       s.style.width = `${pen.measureText(s.value).width + parseFloat(c.fontSize) * 0.8}px`;
     });
     form.addEventListener('change', fit);

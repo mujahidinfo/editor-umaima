@@ -1,0 +1,13 @@
+---
+const services = ['Talking head reels', 'Transition reels', 'Real estate reels', 'Captions and subtitles', 'Motion graphics', 'Sound design', 'Storytelling'];
+---
+<section class="section gold" id="services">
+  <h2><em>what I do</em> <span class="sr">Services</span></h2>
+  <ul>{services.map((s) => <li>{s}</li>)}</ul>
+</section>
+
+<style>
+  .gold { background: var(--grain) var(--gold); color: var(--plum); }
+  h2 em { margin: 0 0 24px; }
+  li { font: 400 clamp(28px, 8.7vw, 132px)/1.13 var(--display); text-transform: uppercase; }
+</style>

@@ -1,59 +1,53 @@
 ---
-import { Image } from 'astro:assets';
-import mic from '../assets/mic.webp';
-import bottle from '../assets/bottle.webp';
-import house from '../assets/house.webp';
-
 const kinds = [
-  { id: 'coach', name: 'Coaches', img: mic, alt: 'A microphone under plum silk.', send: 'A voice note with one tip your clients always ask about.', get: 'Your voice over considered footage and moving text.' },
-  { id: 'creator', name: 'Creators', img: bottle, alt: 'A bottle under pale pink silk.', send: 'Clips of your hands, your desk or your product.', get: 'A clear opening, clean cuts and captions.' },
-  { id: 'estate', name: 'Real estate', img: house, alt: 'A house under red silk.', send: 'A phone walk-through or listing photos.', get: 'A property film that opens on the best room.' },
+  { id: 'coach', name: 'Coaches', send: 'A voice note with one tip your clients always ask about.', get: 'Your voice over considered footage and moving text.' },
+  { id: 'creator', name: 'Creators', send: 'Clips of your hands, your desk or your product.', get: 'A clear opening, clean cuts and captions.' },
+  { id: 'estate', name: 'Real estate', send: 'A phone walk-through or listing photos.', get: 'A property film that opens on the best room.' },
 ];
 ---
-<section class="section" id="off-camera">
-  <h2>You stay off camera</h2>
+<section class="section blush" id="off-camera">
+  <h2><em>you stay</em> <span class="key"><span>Off camera</span></span></h2>
   <div class="grid">
     <fieldset>
-      <legend class="sr">What you do</legend>
+      <legend>Choose what you do</legend>
       {kinds.map((k, i) => (
         <label><input type="radio" name="kind" value={k.id} checked={i === 0} /><span>{k.name}</span></label>
       ))}
     </fieldset>
-    <div class="stage reel">
-      {kinds.map((k) => <Image src={k.img} alt={k.alt} widths={[400, 800]} sizes="(max-width: 760px) 80vw, 30vw" data-kind={k.id} />)}
+    <div class="answers">
+      {kinds.map((k) => (
+        <dl data-kind={k.id}>
+          <div><dt>you send</dt><dd>{k.send}</dd></div>
+          <div class="get"><dt>you get</dt><dd>{k.get}</dd></div>
+        </dl>
+      ))}
     </div>
-    {kinds.map((k) => (
-      <dl data-kind={k.id}>
-        <dt>You send</dt><dd>{k.send}</dd>
-        <dt>You get</dt><dd>{k.get}</dd>
-      </dl>
-    ))}
   </div>
 </section>
 
 <style>
-  .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .9fr) minmax(0, .95fr); gap: clamp(28px, 5vw, 80px); align-items: end; margin-top: clamp(40px, 5vw, 72px); }
-  fieldset { align-self: center; display: grid; }
+  .grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(36px, 6vw, 100px); align-items: stretch; margin-top: clamp(40px, 5vw, 80px); }
+  fieldset { display: grid; align-content: start; min-width: 0; }
+  legend { padding: 0; margin-bottom: 14px; }
   label { position: relative; cursor: pointer; }
   label input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-  label span { display: block; padding: 10px 0; font: 400 clamp(38px, 4.5vw, 74px)/1.08 var(--display); letter-spacing: -.018em; color: #35070f; opacity: .6; transition: color .25s, opacity .25s; }
-  label:hover span { opacity: 1; }
-  input:checked + span { color: var(--ruby); opacity: 1; }
-  input:focus-visible + span { outline: 3px solid var(--wine); outline-offset: 2px; }
-  .stage { width: 100%; }
-  .stage :global(img) { visibility: hidden; clip-path: inset(100% 0 0 0); transition: clip-path .6s var(--ease), visibility 0s .6s; }
-  dl { grid-column: 3; grid-row: 1; visibility: hidden; }
-  dt { font: 400 28px/1.2 var(--display); }
-  dd { margin: 6px 0 28px; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; max-width: 30ch; }
-  dd:last-child { margin-bottom: 0; }
-
-  .grid:has([value='coach']:checked) :global([data-kind='coach']),
-  .grid:has([value='creator']:checked) :global([data-kind='creator']),
-  .grid:has([value='estate']:checked) :global([data-kind='estate']) { visibility: visible; clip-path: inset(0); transition: clip-path .6s var(--ease); z-index: 1; }
-
+  label span { display: inline-block; padding: 6px 0; font: 400 clamp(44px, 5.4vw, 88px)/1.12 var(--display); text-transform: uppercase; color: var(--plum); opacity: .55; transition: opacity .25s; }
+  label:hover span, input:checked + span { opacity: 1; }
+  input:checked + span { box-shadow: inset 0 -.1em var(--gold); }
+  input:focus-visible + span { outline: 3px solid var(--plum); outline-offset: 2px; }
+  .answers { display: grid; }
+  dl { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr 1fr; visibility: hidden; opacity: 0; transition: opacity .35s; }
+  dl > div { padding: clamp(24px, 2.6vw, 42px); border-radius: clamp(16px, 2vw, 32px); background: #e8cfc5; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+  dl .get { background: var(--grain) var(--plum); color: var(--blush); }
+  dt { font: italic 400 clamp(30px, 2.8vw, 44px)/1.1 var(--lead); color: var(--plum); }
+  .get dt { color: var(--gold); }
+  dd { font-size: clamp(20px, 1.8vw, 28px); line-height: 1.35; }
+  .grid:has([value='coach']:checked) [data-kind='coach'],
+  .grid:has([value='creator']:checked) [data-kind='creator'],
+  .grid:has([value='estate']:checked) [data-kind='estate'] { visibility: visible; opacity: 1; }
   @media (max-width: 760px) {
     .grid { grid-template-columns: minmax(0, 1fr); }
-    .stage { width: 78%; margin-left: auto; }
-    dl { grid-column: 1; grid-row: 3; }
+    dl { grid-template-columns: minmax(0, 1fr); }
+    dl > div { gap: 20px; }
   }
 </style>

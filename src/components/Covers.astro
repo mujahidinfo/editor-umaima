@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import seconds from '../assets/ig/cover-seconds.webp';
+import half from '../assets/ig/cover-half.webp';
+import face from '../assets/ig/cover-face.webp';
+import intro from '../assets/ig/cover-intro.webp';
+import { site } from '../site';
+const reels = [
+  { img: seconds, id: 'Dg5R7snSfKt', name: 'You have 3 seconds' },
+  { img: half, id: 'DhVcpzfyfxq', name: 'The other half of my job' },
+  { img: face, id: 'Dgz9ZAzykah', name: 'I never show my face' },
+  { img: intro, id: 'DgcoLV_xELj', name: 'New here?' },
+];
+---
+<section class="section charcoal" id="reels">
+  <h2><em>my own Reels, on</em> <span class="key"><span>Instagram</span></span></h2>
+  <ul>
+    {reels.map((r) => (
+      <li><a href={`${site.instagram}reel/${r.id}/`}><span class="frame"><Image src={r.img} alt="" widths={[360, 720]} sizes="(max-width: 760px) 68vw, 23vw" /></span>{r.name}</a></li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .section { overflow: hidden; }
+  ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 28px); margin-top: clamp(40px, 5vw, 80px); }
+  a { display: block; font-weight: 500; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .frame { display: block; overflow: hidden; margin-bottom: 16px; border-radius: clamp(14px, 1.6vw, 26px); aspect-ratio: 9 / 16; }
+  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+  a:hover .frame :global(img) { transform: scale(1.035); }
+  @media (max-width: 760px) {
+    ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(68vw, 300px); margin-inline: calc(var(--gut) * -1); padding: 4px var(--gut); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--gut); }
+    li { scroll-snap-align: start; }
+  }
+</style>

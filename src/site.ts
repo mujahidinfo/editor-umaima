@@ -1,7 +1,7 @@
 export const site = {
   name: 'Editor Umaima',
   title: 'Editor Umaima: faceless Reels',
-  description: 'Faceless Reels, edited by Umaima, for coaches, creators and real estate.',
+  description: 'I edit faceless Reels and manage Instagram pages for coaches, creators and real estate.',
   email: 'editorumaima@gmail.com',
   instagram: 'https://www.instagram.com/editor.umaima/',
   dm: 'https://ig.me/m/editor.umaima',
