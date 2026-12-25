@@ -1,3 +1,8 @@
-index-v1.html
+node_modules/
+dist/
+.astro/
+.taste-skill/
 .DS_Store
+.env*
+index-v1.html
 .claude/
