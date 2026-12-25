@@ -22,6 +22,7 @@ const shots = [
         <label><input type="checkbox" value="captions" checked /><span><b>Captions</b> The point still lands with the sound off.</span></label>
         <label><input type="checkbox" value="colour" checked /><span><b>Colour</b> Every shot looks like your brand.</span></label>
       </fieldset>
+      <p class="note">Sample made for this page, not client work. It has no sound.</p>
     </div>
     <div class="player" id="player" data-shots={JSON.stringify(shots.map(({ lead, word, from, to }) => ({ lead, word, from, to })))}>
       <div class="reel">
@@ -38,14 +39,13 @@ const shots = [
           <input type="range" id="scrub" min="0" max="9" step="0.05" value="0" aria-label="Position in the sample Reel" />
         </div>
       </div>
-      <p class="note">Sample made for this page, not client work. It has no sound.</p>
     </div>
   </div>
 </section>
 
 <style>
   .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(48px, 8vw, 140px); align-items: center; }
-  .copy > p { margin: 28px 0 40px; }
+  .copy > .big { margin: 28px 0 40px; }
   .parts { display: grid; gap: 6px; max-width: 520px; }
   .parts label { display: flex; gap: 16px; align-items: flex-start; padding: 14px 0; cursor: pointer; }
   .parts input { appearance: none; flex: none; width: 48px; height: 28px; margin: 0; border-radius: 14px; background: #4b1d3f73; position: relative; cursor: pointer; transition: background .2s; }
@@ -55,7 +55,7 @@ const shots = [
   .parts b { display: block; font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
 
   .player { width: min(100%, 400px); justify-self: center; }
-  .reel { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 28px; background: var(--plum); box-shadow: 0 0 0 7px var(--charcoal), 0 40px 80px #4b1d3f40; }
+  .reel { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 28px; container-type: inline-size; background: var(--plum); box-shadow: 0 0 0 7px var(--charcoal), 0 40px 80px #4b1d3f40; }
   .shot { position: absolute; inset: 0; opacity: 0; transform: scale(var(--z, 1)); transform-origin: 50% 40%; }
   .shot.on { opacity: 1; }
   .shot.gold { background: radial-gradient(circle at 50% 34%, #f0c58a, var(--gold) 62%); }
@@ -64,8 +64,8 @@ const shots = [
   .shot :global(img) { position: absolute; bottom: 0; left: 50%; height: 74%; width: auto; max-width: none; transform: translateX(-50%); }
   .player.raw .shot { filter: saturate(.2) contrast(.72) brightness(1.05); }
   .caption { position: absolute; left: 6%; right: 6%; bottom: 11%; text-align: center; color: var(--blush); }
-  .caption em { display: block; font: italic 400 32px/1.1 var(--lead); }
-  .caption b { display: block; font: 400 clamp(52px, 4.4vw, 62px)/1.1 var(--display); text-transform: uppercase; white-space: nowrap; color: var(--gold); }
+  .caption em { display: block; font: italic 400 8.4cqw/1.1 var(--lead); }
+  .caption b { display: block; font: 400 16cqw/1.1 var(--display); text-transform: uppercase; white-space: nowrap; color: var(--gold); }
   .controls { display: flex; gap: 14px; align-items: center; margin-top: 28px; }
   .controls .button { min-width: 96px; padding-inline: 18px; }
   .track { position: relative; flex: 1; height: 54px; }
@@ -76,9 +76,21 @@ const shots = [
   .track input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
   .track:focus-within .clips { outline: 3px solid var(--charcoal); outline-offset: 4px; border-radius: 8px; }
   .track:not(:has(:focus-visible)) .clips { outline: 0; }
-  .note { margin-top: 16px; font-size: 16px; }
+  .note { margin-top: 24px; font-size: 16px; }
 
-  @media (max-width: 760px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+  /* Phones: heading, then the player, then the switches right under it, all on one screen */
+  @media (max-width: 760px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .copy { display: contents; }
+    .copy > .big { margin: 16px 0 28px; }
+    .player { order: 1; width: 100%; max-width: 420px; }
+    .reel { width: min(60vw, calc((100svh - 260px) * .5625)); min-width: 168px; margin-inline: auto; border-radius: 22px; }
+    .controls { margin-top: 24px; }
+    .parts { order: 2; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 420px; margin: 14px auto 0; }
+    .parts label { flex-direction: column; align-items: center; gap: 8px; padding: 12px 4px; border-radius: 16px; background: #e8cfc5; font-size: 0; }
+    .parts b { font-size: 17px; letter-spacing: 0; }
+    .note { order: 3; margin-top: 16px; }
+  }
 </style>
 
 <script>

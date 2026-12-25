@@ -74,6 +74,10 @@ p { max-width: 46ch; text-wrap: pretty; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+@media (max-width: 760px) {
+  :root { --gap: 68px; }
+  body { -webkit-tap-highlight-color: #e0a45855; }
+}
 @media (max-width: 560px) {
   .actions .button { flex: 1 1 100%; }
 }

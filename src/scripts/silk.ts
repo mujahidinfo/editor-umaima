@@ -95,13 +95,16 @@ export function silk(section: HTMLElement, { dark, mid, light, orb }: Options) {
 
   let w = 1, h = 1;
   const resize = () => {
+    if (w === section.clientWidth && h === section.clientHeight) return;
     w = section.clientWidth; h = section.clientHeight;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+    const small = Math.min(w, innerHeight) <= 760;
+    // Silk is soft, so phones can draw it with fewer pixels and folds.
+    renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.25 : 1.75));
     renderer.setSize(w, h, false);
     Object.assign(camera, { left: -w / 2, right: w / 2, top: h / 2, bottom: -h / 2 });
     camera.updateProjectionMatrix();
     cloth.geometry.dispose();
-    cloth.geometry = new PlaneGeometry(w, h, 220, 130);
+    cloth.geometry = small ? new PlaneGeometry(w, h, 90, 120) : new PlaneGeometry(w, h, 220, 130);
     uniforms.uSize.value.set(w, h);
   };
 

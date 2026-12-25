@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import anton from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
 import { site } from '../site';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -11,6 +12,7 @@ const image = new URL('share.png', url);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={anton} as="font" type="font/woff2" crossorigin />
     <title>{site.title}</title>
     <meta name="description" content={site.description} />
     <link rel="canonical" href={url} />

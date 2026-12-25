@@ -2,6 +2,8 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+// The address bar sliding away on phones must not restart the scroll animations.
+ScrollTrigger.config({ ignoreMobileResize: true });
 const mm = gsap.matchMedia();
 
 mm.add({ move: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 761px)' }, (ctx) => {
@@ -50,7 +52,8 @@ mm.add({ move: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 761
 });
 
 // Three.js is a separate download, fetched once the page itself is ready.
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+if (!saveData && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   const start = async () => {
     const { silk } = await import('./silk');
     silk(document.querySelector<HTMLElement>('#top')!, { dark: '#dfc5ba', mid: '#f2dfd7', light: '#fdf6f2', orb: true });
